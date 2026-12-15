@@ -1,0 +1,35 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.mirea.tenderplatform.fx.EditorController" stylesheets="@style.css" prefWidth="530" spacing="7">
+    <Label text="Название"/>
+    <TextField fx:id="title"/>
+    <Label text="Описание"/>
+    <TextArea fx:id="description" prefRowCount="3" wrapText="true"/>
+    <Label text="Заказчик"/>
+    <ComboBox fx:id="customer" maxWidth="Infinity"/>
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Категория"/>
+            <TextField fx:id="category"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Начальная цена, ₽"/>
+            <TextField fx:id="price" promptText="0,00"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="12">
+        <VBox spacing="6">
+            <Label text="Приём заявок до"/>
+            <DatePicker fx:id="date" editable="false" prefWidth="165"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Время"/>
+            <TextField fx:id="time" prefWidth="110" promptText="ЧЧ:ММ"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Статус"/>
+            <ComboBox fx:id="status" prefWidth="180"/>
+        </VBox>
+    </HBox>
+    <Label fx:id="error" wrapText="true" styleClass="warning"/>
+</VBox>

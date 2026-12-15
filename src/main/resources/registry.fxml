@@ -1,0 +1,29 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.mirea.tenderplatform.fx.RegistryController" stylesheets="@style.css" spacing="14" styleClass="workspace">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Реестр тендеров" styleClass="heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Статистика" onAction="#statistics"/>
+        <Button text="Экспорт в Excel" onAction="#export"/>
+        <Button text="+  Новый тендер" onAction="#create" styleClass="primary"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="query" promptText="Название, описание или заказчик" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="status" promptText="Все статусы" prefWidth="175"/>
+        <ComboBox fx:id="category" promptText="Все категории" prefWidth="195"/>
+        <Button text="Сбросить" onAction="#reset"/>
+        <Button text="Обновить" onAction="#refresh"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="Нет подходящих тендеров"/></placeholder>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="count"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="edit" text="Изменить" onAction="#edit"/>
+        <Button fx:id="delete" text="Удалить" onAction="#delete" styleClass="danger"/>
+    </HBox>
+    <TextArea fx:id="details" editable="false" wrapText="true" prefRowCount="5" promptText="Выберите тендер для просмотра описания и предложений участников"/>
+    <Label fx:id="message" styleClass="notice"/>
+</VBox>

@@ -309,6 +309,14 @@ public class TenderService {
             );
         }
 
+        if (tender.getTitle().strip().length() > 200)
+            throw new BusinessException("Название должно содержать до 200 символов");
+        if (tender.getCategory().strip().length() > 100)
+            throw new BusinessException("Категория должна содержать до 100 символов");
+        if (tender.getInitialPrice().stripTrailingZeros().scale() > 2
+                || tender.getInitialPrice().compareTo(BigDecimal.TEN.pow(13)) >= 0)
+            throw new BusinessException("Цена допускает до 13 цифр до запятой и до 2 после");
+
         if (tender.getDeadline() == null) {
             throw new BusinessException(
                     "Необходимо указать срок окончания тендера"
@@ -366,7 +374,13 @@ public class TenderService {
             return;
         }
 
-        boolean allowed = switch (currentStatus) {
+        if (!canTransition(currentStatus, newStatus)) {
+            throw new BusinessException("Недопустимый переход статуса. Обновите список тендеров");
+        }
+    }
+
+    public static boolean canTransition(TenderStatus currentStatus, TenderStatus newStatus) {
+        return currentStatus == newStatus || switch (currentStatus) {
             case DRAFT ->
                     newStatus == TenderStatus.PUBLISHED
                     || newStatus == TenderStatus.CANCELLED;
@@ -382,12 +396,6 @@ public class TenderService {
             case COMPLETED, CANCELLED -> false;
         };
 
-        if (!allowed) {
-            throw new BusinessException(
-                    "Недопустимый переход статуса: " +
-                    currentStatus + " -> " + newStatus
-            );
-        }
     }
 
     // Проверка, является ли статус окончательным.

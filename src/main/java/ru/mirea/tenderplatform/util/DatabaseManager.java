@@ -36,9 +36,9 @@ public final class DatabaseManager {
             );
         }
 
-        String url = properties.getProperty("db.url");
-        String username = properties.getProperty("db.username");
-        String password = properties.getProperty("db.password");
+        String url = System.getenv().getOrDefault("TENDER_URL", properties.getProperty("db.url"));
+        String username = System.getenv().getOrDefault("TENDER_USER", properties.getProperty("db.username"));
+        String password = System.getenv().getOrDefault("TENDER_PASSWORD", properties.getProperty("db.password"));
 
         if (url == null || username == null || password == null) {
             throw new SQLException(
