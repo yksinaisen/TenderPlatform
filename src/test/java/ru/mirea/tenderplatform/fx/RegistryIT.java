@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import java.util.concurrent.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-// Requires a desktop session and a populated KR1 database. Read-only.
 class RegistryIT {
     @Test void loadBothViewsAndFilter() throws Exception {
         var done = new CompletableFuture<Void>();
